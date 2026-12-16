@@ -55,14 +55,15 @@ const foodData = {
         method: "Pha bột gạo với nước, đổ vào chén nhỏ và hấp chín. Chuẩn bị nhân tôm, hành phi rồi cho lên bánh và dùng cùng nước mắm."
     },
 
-    "com-tam": {
-        name: "Cơm Tấm",
+    "bun_nuoc_leo": {
+        name: "Bún nước lèo",
         region: "Miền Nam",
-        image: "images/com-tam.jpg",
-        description: "Cơm tấm là món ăn quen thuộc của người miền Nam, đặc biệt tại Thành phố Hồ Chí Minh. Món ăn thường được dùng cùng sườn nướng, bì, chả và nước mắm.",
-        ingredients: "Gạo tấm, sườn heo, bì, chả trứng, trứng ốp la, dưa leo và nước mắm.",
-        method: "Nấu gạo tấm thành cơm. Sườn được ướp gia vị rồi nướng vàng. Chuẩn bị thêm bì, chả và nước mắm chua ngọt để ăn kèm."
+        image: "images/bun_nuoc_leo.jpg",
+        description:"Bún nước lèo là món ăn đặc sản nổi tiếng của miền Tây Nam Bộ, đặc biệt phổ biến ở Sóc Trăng và Trà Vinh. Món ăn gây ấn tượng với nước lèo được nấu từ mắm cá linh hoặc mắm cá sặc, có hương vị đậm đà, thơm đặc trưng.",
+        ingredients: "Nguyên liệu làm bún nước lèo gồm bún tươi, mắm cá linh hoặc mắm cá sặc, cá lóc, tôm, thịt heo quay, sả, ngải bún, các loại rau sống và gia vị..",
+        method: "Nấu mắm cá với nước rồi lọc lấy nước dùng. Cho sả, ngải bún vào nấu để tạo mùi thơm, nêm gia vị vừa ăn. Sau đó, cho cá và tôm vào nấu chín. Khi ăn, chan nước lèo nóng vào tô bún, thêm thịt heo quay và rau sống.."
     },
+    
 
     "ca-loc-nuong": {
         name: "Cá Lóc Nướng",
@@ -73,13 +74,13 @@ const foodData = {
         method: "Cá lóc được làm sạch, ướp gia vị rồi nướng trên than hồng cho đến khi chín và thơm. Khi ăn, cho cá lên đĩa và ăn kèm với rau sống và nước mắm."
     },
 
-    "banh-xeo": {
-        name: "Bánh Xèo",
+    "nem-chua": {
+        name: "Nem Chua",
         region: "Miền Nam",
-        image: "images/banh-xeo.jpg",
-        description: "Bánh xèo là món ăn dân dã miền Nam, nổi bật với lớp vỏ vàng giòn, nhân tôm thịt và giá đỗ, thường ăn cùng rau sống.",
-        ingredients: "Bột bánh xèo, nước cốt dừa, tôm, thịt heo, giá đỗ, hành lá và rau sống.",
-        method: "Pha bột với nước và gia vị. Đổ bột vào chảo nóng, thêm tôm, thịt và giá đỗ. Chiên đến khi bánh vàng giòn rồi gấp đôi bánh lại."
+        image: "images/nem-chua.jpg",
+        description:" Nem chua Lai Vung là đặc sản nổi tiếng của vùng đất Lai Vung, Đồng Tháp. Món ăn hấp dẫn bởi màu hồng đỏ đẹp mắt, vị chua dịu, ngọt nhẹ, kết hợp với độ dai giòn của da heo và hương thơm của tỏi, tiêu, ớt. Nem thường được gói trong lá chuối thành từng chiếc nhỏ, vừa tiện lợi vừa mang đậm nét ẩm thực truyền thống miền Tây Nam Bộ.",
+        ingredients: "Nguyên liệu làm nem chua Lai Vung gồm thịt heo nạc tươi, da heo, thính gạo, tỏi, ớt, tiêu hạt cùng các loại gia vị như muối, đường, bột ngọt. Ngoài ra, còn có lá chuối và dây để gói nem.",
+        method: "Thịt heo nạc được làm sạch, xay hoặc giã nhuyễn, da heo luộc chín rồi thái sợi nhỏ. Trộn đều thịt với da heo, thính gạo, tỏi, ớt, tiêu và các loại gia vị. Sau đó, chia thành từng phần nhỏ, gói kín bằng lá chuối và để lên men trong điều kiện vệ sinh, nhiệt độ phù hợp cho đến khi nem đạt độ chua đặc trưng.."
     }
 };
 

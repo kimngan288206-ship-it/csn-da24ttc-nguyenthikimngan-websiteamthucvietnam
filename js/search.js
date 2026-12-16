@@ -9,9 +9,9 @@ const defaultFoods = [
     { id: "mi-quang", name: "Mì Quảng", region: "Miền Trung", image: "images/mi-quang.jpg" },
     { id: "banh-beo", name: "Bánh bèo", region: "Miền Trung", image: "images/banh-beo.jpg" },
 
-    { id: "com-tam", name: "Cơm tấm", region: "Miền Nam", image: "images/com-tam.jpg" },
+    { id: "bun_nuoc_leo", name: "Bún nước lèo", region: "Miền Nam", image: "images/bun_nuoc_leo.jpg" },
     { id: "ca-loc-nuong", name: "Cá lóc nướng", region: "Miền Nam", image: "images/ca-loc-nuong.jpg" },
-    { id: "banh-xeo", name: "Bánh xèo", region: "Miền Nam", image: "images/banh-xeo.jpg" }
+    { id: "Nem-chua", name: "Nem chua", region: "Miền Nam", image: "images/nem-chua.jpg" }
 ];
 
 // Lấy danh sách món ăn đã thêm từ trang quản lý
