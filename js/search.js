@@ -11,10 +11,10 @@ const defaultFoods = [
 
     { id: "bun_nuoc_leo", name: "Bún nước lèo", region: "Miền Nam", image: "images/bun_nuoc_leo.jpg" },
     { id: "ca-loc-nuong", name: "Cá lóc nướng", region: "Miền Nam", image: "images/ca-loc-nuong.jpg" },
-    { id: "Nem-chua", name: "Nem chua", region: "Miền Nam", image: "images/nem-chua.jpg" }
+    { id: "nem-chua", name: "Nem chua", region: "Miền Nam", image: "images/nem-chua.jpg" }
 ];
 
-// Lấy danh sách món ăn đã thêm từ trang quản lý
+// Lấy toàn bộ món ăn
 function getAllFoods() {
     let savedFoods = [];
 
@@ -35,13 +35,10 @@ function getAllFoods() {
 
 // Tìm kiếm món ăn
 function searchFood() {
-    const keyword = document
-        .getElementById("search-input")
+    const keyword = document.getElementById("search-input")
         .value.trim().toLowerCase();
 
-    const selectedRegion = document
-        .getElementById("region-filter")
-        .value;
+    const selectedRegion = document.getElementById("region-filter").value;
 
     const results = getAllFoods().filter(food => {
         const matchName = food.name.toLowerCase().includes(keyword);
@@ -73,15 +70,20 @@ function displaySearchResults(foods) {
         image.src = food.image || "";
         image.alt = food.name;
 
+        const info = document.createElement("div");
+        info.className = "search-info";
+
         const name = document.createElement("h3");
         name.textContent = food.name;
 
         const region = document.createElement("p");
         region.textContent = food.region;
 
-        card.append(image, name, region);
+        info.append(name, region);
 
-        // Món có sẵn sẽ liên kết đến trang chi tiết
+        card.append(image, info);
+
+        // Liên kết đến trang chi tiết
         if (defaultFoods.some(item => item.id === food.id)) {
             const link = document.createElement("a");
             link.href = "chi-tiet.html?mon=" + encodeURIComponent(food.id);
@@ -97,11 +99,15 @@ function displaySearchResults(foods) {
     });
 }
 
-// Hiển thị toàn bộ món ăn khi mở trang
-document.addEventListener("DOMContentLoaded", function () {
+// Khi mở trang chủ: chỉ hiển thị 3 món tiêu biểu
+document.addEventListener("DOMContentLoaded", function() {
     const resultBox = document.getElementById("search-results");
 
     if (resultBox) {
-        displaySearchResults(getAllFoods());
+        const featuredFoods = defaultFoods.filter(food =>
+            ["pho", "bun-bo-hue", "ca-loc-nuong"].includes(food.id)
+        );
+
+        displaySearchResults(featuredFoods);
     }
 });

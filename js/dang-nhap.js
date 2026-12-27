@@ -1,39 +1,20 @@
 
-// Chuyển đổi giữa đăng nhập và đăng ký
 const loginForm = document.getElementById("login-form");
 const registerForm = document.getElementById("register-form");
 const formTitle = document.getElementById("form-title");
 const switchText = document.getElementById("switch-text");
-const switchForm = document.getElementById("switch-form");
 const message = document.getElementById("auth-message");
 
 let isRegister = false;
 
-switchForm.addEventListener("click", function(event) {
-    event.preventDefault();
+// Tài khoản Admin mặc định
+const ADMIN_USERNAME = "admin";
+const ADMIN_PASSWORD = "admin123";
 
-    isRegister = !isRegister;
-    message.textContent = "";
+// Chuyển đổi đăng nhập và đăng ký
+switchText.addEventListener("click", function(event) {
+    if (event.target.id !== "switch-form") return;
 
-    if (isRegister) {
-        loginForm.style.display = "none";
-        registerForm.style.display = "block";
-        formTitle.textContent = "Đăng ký";
-        switchText.innerHTML =
-            'Đã có tài khoản? <a href="#" id="switch-form">Đăng nhập ngay</a>';
-    } else {
-        loginForm.style.display = "block";
-        registerForm.style.display = "none";
-        formTitle.textContent = "Đăng nhập";
-        switchText.innerHTML =
-            'Chưa có tài khoản? <a href="#" id="switch-form">Đăng ký ngay</a>';
-    }
-
-    // Gắn lại sự kiện chuyển đổi
-    document.getElementById("switch-form").addEventListener("click", switchAccountForm);
-});
-
-function switchAccountForm(event) {
     event.preventDefault();
 
     isRegister = !isRegister;
@@ -46,12 +27,9 @@ function switchAccountForm(event) {
     switchText.innerHTML = isRegister
         ? 'Đã có tài khoản? <a href="#" id="switch-form">Đăng nhập ngay</a>'
         : 'Chưa có tài khoản? <a href="#" id="switch-form">Đăng ký ngay</a>';
+});
 
-    document.getElementById("switch-form")
-        .addEventListener("click", switchAccountForm);
-}
-
-// Đăng ký tài khoản
+// Đăng ký tài khoản người dùng
 registerForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -59,8 +37,15 @@ registerForm.addEventListener("submit", function(event) {
     const password = document.getElementById("register-password").value;
     const confirmPassword = document.getElementById("confirm-password").value;
 
+    if (username.toLowerCase() === ADMIN_USERNAME) {
+        message.textContent = "Tên đăng nhập này không được phép sử dụng!";
+        message.style.color = "red";
+        return;
+    }
+
     if (password !== confirmPassword) {
         message.textContent = "Mật khẩu nhập lại không khớp!";
+        message.style.color = "red";
         return;
     }
 
@@ -68,10 +53,17 @@ registerForm.addEventListener("submit", function(event) {
 
     if (users.some(user => user.username === username)) {
         message.textContent = "Tên đăng nhập đã tồn tại!";
+        message.style.color = "red";
         return;
     }
 
-    users.push({ username, password });
+    // Tài khoản đăng ký luôn có quyền user
+    users.push({
+        username: username,
+        password: password,
+        role: "user"
+    });
+
     localStorage.setItem("users", JSON.stringify(users));
 
     message.textContent = "Đăng ký thành công! Bạn hãy đăng nhập.";
@@ -80,13 +72,33 @@ registerForm.addEventListener("submit", function(event) {
     registerForm.reset();
 });
 
-// Đăng nhập tài khoản
+// Đăng nhập
 loginForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const username = document.getElementById("login-username").value.trim();
     const password = document.getElementById("login-password").value;
 
+    // Kiểm tra tài khoản Admin
+    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+        const currentUser = {
+            username: ADMIN_USERNAME,
+            role: "admin"
+        };
+
+        sessionStorage.setItem("currentUser", JSON.stringify(currentUser));
+
+        message.textContent = "Đăng nhập Admin thành công!";
+        message.style.color = "green";
+
+        setTimeout(() => {
+            window.location.href = "quan-ly.html";
+        }, 1000);
+
+        return;
+    }
+
+    // Kiểm tra tài khoản người dùng
     const users = JSON.parse(localStorage.getItem("users")) || [];
 
     const account = users.find(user =>
@@ -94,7 +106,13 @@ loginForm.addEventListener("submit", function(event) {
     );
 
     if (account) {
-        sessionStorage.setItem("currentUser", username);
+        const currentUser = {
+            username: account.username,
+            role: "user"
+        };
+
+        sessionStorage.setItem("currentUser", JSON.stringify(currentUser));
+
         message.textContent = "Đăng nhập thành công!";
         message.style.color = "green";
 

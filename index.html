@@ -14,14 +14,13 @@
         <div class="logo">🍜 Ẩm Thực Việt Nam</div>
 
         <nav>
-            <a href="dang-nhap.html">Đăng nhập</a>
+            <a href="dang-nhap.html" id="login-link">Đăng nhập</a>
             <a href="index.html">Trang chủ</a>
             <a href="gioi-thieu.html">Giới thiệu</a>
             <a href="mien-bac.html">Miền Bắc</a>
             <a href="mien-trung.html">Miền Trung</a>
             <a href="mien-nam.html">Miền Nam</a>
-            <a href="quan-ly.html">Quản lý món ăn</a>
-    
+            <a href="quan-ly.html" id="manage-link">Quản lý món ăn</a>
         </nav>
     </header>
 
@@ -74,53 +73,74 @@
         </div>
     </section>
 
-      <!--TÌM KIẾM-->
-<section class="search-section">
-    <h2>Tìm kiếm món ăn</h2>
+    <!-- TÌM KIẾM -->
+    <section class="search-section">
+        <h2>Tìm kiếm món ăn</h2>
 
-    <input type="text" id="search-input"
-        placeholder="Nhập tên món ăn...">
+        <input type="text" id="search-input"
+            placeholder="Nhập tên món ăn...">
 
-    <select id="region-filter">
-        <option value="">Tất cả vùng miền</option>
-        <option value="Miền Bắc">Miền Bắc</option>
-        <option value="Miền Trung">Miền Trung</option>
-        <option value="Miền Nam">Miền Nam</option>
-    </select>
+        <select id="region-filter">
+            <option value="">Tất cả vùng miền</option>
+            <option value="Miền Bắc">Miền Bắc</option>
+            <option value="Miền Trung">Miền Trung</option>
+            <option value="Miền Nam">Miền Nam</option>
+        </select>
 
-    <button onclick="searchFood()">Tìm kiếm</button>
+        <button onclick="searchFood()">Tìm kiếm</button>
 
-    <div id="search-results"></div>
-</section>
+        <div id="search-results"></div>
+    </section>
 
     <!-- FOOTER -->
     <footer>
         <p>© 2026 Ẩm Thực Việt Nam | Khám phá hương vị ba miền</p>
     </footer>
-<script src="js/search.js"></script>
 
-<script>
-const currentUser = sessionStorage.getItem("currentUser");
+    <script src="js/search.js"></script>
 
-if (currentUser) {
+    <!-- HIỂN THỊ TÀI KHOẢN -->
+    <script>
+    const currentUser = JSON.parse(
+        sessionStorage.getItem("currentUser")
+    );
+
     const nav = document.querySelector("nav");
+    const loginLink = document.getElementById("login-link");
+    const manageLink = document.getElementById("manage-link");
 
-    const userText = document.createElement("span");
-    userText.textContent = "Xin chào, " + currentUser;
+    if (currentUser) {
+        // Ẩn đăng nhập khi đã đăng nhập
+        loginLink.style.display = "none";
 
-    const logoutLink = document.createElement("a");
-    logoutLink.href = "#";
-    logoutLink.textContent = "Đăng xuất";
+        // Chỉ Admin mới nhìn thấy Quản lý món ăn
+        if (currentUser.role !== "admin") {
+            manageLink.style.display = "none";
+        }
 
-    logoutLink.onclick = function(event) {
-        event.preventDefault();
-        sessionStorage.removeItem("currentUser");
-        window.location.href = "index.html";
-    };
+        // Hiển thị lời chào
+        const userText = document.createElement("span");
+        userText.textContent = "Xin chào, Ngân";
+        userText.style.margin = "0 10px";
 
-    nav.append(userText, logoutLink);
-}
-</script>
+        // Đăng xuất
+        const logoutLink = document.createElement("a");
+        logoutLink.href = "#";
+        logoutLink.textContent = "Đăng xuất";
+
+        logoutLink.onclick = function(event) {
+            event.preventDefault();
+            sessionStorage.removeItem("currentUser");
+            window.location.href = "index.html";
+        };
+
+        nav.append(userText, logoutLink);
+
+    } else {
+        // Chưa đăng nhập thì ẩn Quản lý món ăn
+        manageLink.style.display = "none";
+    }
+    </script>
 
 </body>
 </html>
